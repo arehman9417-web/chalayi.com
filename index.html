@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chalayi — premium fashion for women, men and kids. Shop retail or wholesale.">
+<title>CHALAYI | Traditional Name. Modern Fashion.</title>
+<style>
+:root{--black:#111;--gold:#c49a45;--cream:#faf8f3;--muted:#777}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--black);background:#fff}
+header{position:sticky;top:0;z-index:10;background:#111;color:#fff;border-bottom:1px solid #b58a37}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:3px;color:#e3c27d;font-weight:bold}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:14px}nav a:hover{color:#e3c27d}
+.hero{background:linear-gradient(120deg,#090909,#282116);color:white;padding:62px 22px}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.eyebrow{color:#e3c27d;letter-spacing:4px;text-transform:uppercase;font-size:12px}
+h1{font:clamp(42px,6vw,72px)/1.05 Georgia,serif;margin:16px 0;color:#f8f3e8}
+.hero p{color:#ddd;line-height:1.7;max-width:540px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:13px 21px;text-decoration:none;border:1px solid var(--gold);font-weight:bold;letter-spacing:.5px}
+.btn.gold{background:var(--gold);color:#111}.btn.outline{color:#f7e7c1}
+.logo-panel{background:#fff;border-radius:4px;padding:12px;box-shadow:0 15px 45px #0007}
+.logo-panel img{display:block;width:100%;height:auto}
+section{padding:62px 22px}.wrap{max-width:1180px;margin:auto}
+.section-head{text-align:center;margin-bottom:32px}.section-head small{color:#a47a2b;letter-spacing:3px;text-transform:uppercase}
+h2{font:36px Georgia,serif;margin:10px 0}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.category{min-height:190px;background:var(--cream);border:1px solid #eadfc9;padding:28px;display:flex;flex-direction:column;justify-content:end}
+.category strong{font:28px Georgia,serif}.category span{color:var(--muted);margin-top:8px}
+.shopbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+input,select{padding:12px;border:1px solid #ddd;background:white;font-size:14px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{border:1px solid #eee;padding:18px;background:#fff}
+.product .photo{height:190px;background:linear-gradient(135deg,#eee8dc,#f8f6f1);display:grid;place-items:center;color:#9b7b42;font:20px Georgia,serif}
+.product h3{margin:14px 0 6px}.price{font-weight:bold;color:#9b742e}.muted{color:var(--muted);font-size:13px}
+.product button{margin-top:12px;width:100%;padding:11px;background:#111;color:white;border:0;cursor:pointer}
+.product button:hover{background:#9b742e}
+.order{background:var(--cream)}.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.order-card{padding:28px;background:white;border:1px solid #eadfc9}.order-card h3{font:26px Georgia,serif}
+footer{background:#111;color:#ddd;padding:32px 22px;text-align:center}footer b{color:#e3c27d}
+.note{font-size:12px;color:#777;margin-top:12px}
+@media(max-width:760px){.hero-inner{grid-template-columns:1fr}.logo-panel{max-width:520px}.categories,.products,.order-grid{grid-template-columns:1fr}nav{gap:12px}.brand{font-size:24px}.nav{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">CHALAYI</div><nav>
+<a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#wholesale">Wholesale</a><a href="#contact">Contact</a>
+</nav></div></header>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+<div><div class="eyebrow">Traditional Name. Modern Fashion.</div><h1>Style that feels<br>like you.</h1>
+<p>Discover fashion for every day and every occasion. Shop individual pieces at retail prices or contact us for wholesale stock and bulk orders.</p>
+<div class="actions"><a class="btn gold" href="#shop">SHOP COLLECTION</a><a class="btn outline" href="#wholesale">WHOLESALE ENQUIRY</a></div></div>
+<div class="logo-panel"><img src="chalayi-logo.png" alt="Chalayi premium fashion logo"></div>
+</div></section>
+<section id="categories"><div class="wrap"><div class="section-head"><small>Explore Chalayi</small><h2>Shop by category</h2></div>
+<div class="categories"><div class="category"><strong>Women</strong><span>Everyday looks & statement styles</span></div><div class="category"><strong>Men</strong><span>Modern essentials</span></div><div class="category"><strong>Kids</strong><span>Comfort for little ones</span></div></div></div></section>
+<section id="shop"><div class="wrap"><div class="section-head"><small>The collection</small><h2>Featured products</h2><p class="muted">Sample items are shown below. Replace them with your real products and prices.</p></div>
+<div class="shopbar"><input id="search" placeholder="Search products..." aria-label="Search products"><select id="type" aria-label="Purchase type"><option value="retail">Retail</option><option value="wholesale">Wholesale enquiry</option></select></div>
+<div class="products" id="products">
+<article class="product" data-name="Ladies outfit"><div class="photo">Product photo</div><h3>Ladies Outfit</h3><div class="price">Add retail price</div><p class="muted">Available sizes & colors — add details</p><button onclick="orderProduct('Ladies Outfit')">Order / Enquire</button></article>
+<article class="product" data-name="Men clothing"><div class="photo">Product photo</div><h3>Men's Clothing</h3><div class="price">Add retail price</div><p class="muted">Available sizes & colors — add details</p><button onclick="orderProduct('Men\\'s Clothing')">Order / Enquire</button></article>
+<article class="product" data-name="Kids clothing"><div class="photo">Product photo</div><h3>Kids Clothing</h3><div class="price">Add retail price</div><p class="muted">Available sizes & colors — add details</p><button onclick="orderProduct('Kids Clothing')">Order / Enquire</button></article>
+</div></div></section>
+<section class="order" id="wholesale"><div class="wrap"><div class="section-head"><small>Retail & wholesale</small><h2>How would you like to shop?</h2></div>
+<div class="order-grid"><div class="order-card"><h3>Retail orders</h3><p>Choose individual products and contact us to confirm size, color, availability and delivery.</p><a class="btn gold" href="#shop">Browse products</a></div>
+<div class="order-card"><h3>Wholesale orders</h3><p>Buying for your shop? Send us your required items, quantities and city to request wholesale rates.</p><a class="btn outline" style="background:#111" href="#contact">Request wholesale rates</a></div></div></div></section>
+<section id="contact"><div class="wrap"><div class="section-head"><small>Get in touch</small><h2>Contact Chalayi</h2><p>For orders, stock availability and wholesale rates, contact us directly.</p></div>
+<div style="text-align:center"><a class="btn gold" href="https://wa.me/923487799689?text=Hello%20Chalayi%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener">CHAT ON WHATSAPP</a><p class="note">Replace 923487799689 with your WhatsApp number, including country code, without + or spaces.</p></div></div></section>
+</main>
+<footer><b>CHALAYI</b><p>Traditional Name. Modern Fashion.</p><small>© 2026 Chalayi. All rights reserved.</small></footer>
+<script>
+document.getElementById('search').addEventListener('input',function(){const q=this.value.toLowerCase();document.querySelectorAll('.product').forEach(p=>p.style.display=p.dataset.name.toLowerCase().includes(q)?'':'none')});
+function orderProduct(name){const type=document.getElementById('type').value;const msg=type==='wholesale'?'Hello Chalayi, I want wholesale rates for '+name+'.':'Hello Chalayi, I want to order '+name+'.';window.open('https://wa.me/923487799689?text='+encodeURIComponent(msg),'_blank')}
+</script>
+</body></html>
