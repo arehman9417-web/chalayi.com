@@ -36,6 +36,9 @@ input,select{padding:12px;border:1px solid #ddd;background:white;font-size:14px}
 .product h3{margin:14px 0 6px}.price{font-weight:bold;color:#9b742e}.muted{color:var(--muted);font-size:13px}
 .product button{margin-top:12px;width:100%;padding:11px;background:#111;color:white;border:0;cursor:pointer}
 .product button:hover{background:#9b742e}
+.product .photo{overflow:hidden}.product .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.product button:disabled{background:#999;cursor:not-allowed}.stock{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#9b742e;margin-top:6px}.stock.out{color:#a33}
+.category{cursor:pointer}.category:hover{border-color:var(--gold)}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
 .order{background:var(--cream)}.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .order-card{padding:28px;background:white;border:1px solid #eadfc9}.order-card h3{font:26px Georgia,serif}
 footer{background:#111;color:#ddd;padding:32px 22px;text-align:center}footer b{color:#e3c27d}
@@ -55,13 +58,13 @@ footer{background:#111;color:#ddd;padding:32px 22px;text-align:center}footer b{c
 <div class="logo-panel"><img src="chalayi-logo.png" alt="Chalayi premium fashion logo"></div>
 </div></section>
 <section id="categories"><div class="wrap"><div class="section-head"><small>Explore Chalayi</small><h2>Shop by category</h2></div>
-<div class="categories"><div class="category"><strong>Women</strong><span>Everyday looks & statement styles</span></div><div class="category"><strong>Men</strong><span>Modern essentials</span></div><div class="category"><strong>Kids</strong><span>Comfort for little ones</span></div></div></div></section>
-<section id="shop"><div class="wrap"><div class="section-head"><small>The collection</small><h2>Featured products</h2><p class="muted">Sample items are shown below. Replace them with your real products and prices.</p></div>
-<div class="shopbar"><input id="search" placeholder="Search products..." aria-label="Search products"><select id="type" aria-label="Purchase type"><option value="retail">Retail</option><option value="wholesale">Wholesale enquiry</option></select></div>
+<div class="categories"><div class="category" data-category="Women" role="button" tabindex="0"><strong>Women</strong><span>Everyday looks & statement styles</span></div><div class="category" data-category="Men" role="button" tabindex="0"><strong>Men</strong><span>Modern essentials</span></div><div class="category" data-category="Kids" role="button" tabindex="0"><strong>Kids</strong><span>Comfort for little ones</span></div></div></div></section>
+<section id="shop"><div class="wrap"><div class="section-head"><small>The collection</small><h2>Featured products</h2><p class="muted" id="shop-note">Sample items are shown below. Replace them with your real products and prices.</p></div>
+<div class="shopbar"><input id="search" placeholder="Search products..." aria-label="Search products"><div style="display:flex;gap:10px;flex-wrap:wrap"><select id="category" aria-label="Category"><option value="">All categories</option><option value="Women">Women</option><option value="Men">Men</option><option value="Kids">Kids</option></select><select id="type" aria-label="Purchase type"><option value="retail">Retail</option><option value="wholesale">Wholesale enquiry</option></select></div></div>
 <div class="products" id="products">
-<article class="product" data-name="Ladies outfit"><div class="photo">Product photo</div><h3>Ladies Outfit</h3><div class="price">Add retail price</div><p class="muted">Available sizes & colors — add details</p><button onclick="orderProduct('Ladies Outfit')">Order / Enquire</button></article>
-<article class="product" data-name="Men clothing"><div class="photo">Product photo</div><h3>Men's Clothing</h3><div class="price">Add retail price</div><p class="muted">Available sizes & colors — add details</p><button onclick="orderProduct('Men\\'s Clothing')">Order / Enquire</button></article>
-<article class="product" data-name="Kids clothing"><div class="photo">Product photo</div><h3>Kids Clothing</h3><div class="price">Add retail price</div><p class="muted">Available sizes & colors — add details</p><button onclick="orderProduct('Kids Clothing')">Order / Enquire</button></article>
+<article class="product" data-name="Ladies outfit" data-category="Women"><div class="photo">Product photo</div><h3>Ladies Outfit</h3><div class="price">Add retail price</div><p class="muted">Available sizes & colors — add details</p><button onclick="orderProduct('Ladies Outfit')">Order / Enquire</button></article>
+<article class="product" data-name="Men clothing" data-category="Men"><div class="photo">Product photo</div><h3>Men's Clothing</h3><div class="price">Add retail price</div><p class="muted">Available sizes & colors — add details</p><button onclick="orderProduct('Men\'s Clothing')">Order / Enquire</button></article>
+<article class="product" data-name="Kids clothing" data-category="Kids"><div class="photo">Product photo</div><h3>Kids Clothing</h3><div class="price">Add retail price</div><p class="muted">Available sizes & colors — add details</p><button onclick="orderProduct('Kids Clothing')">Order / Enquire</button></article>
 </div></div></section>
 <section class="order" id="wholesale"><div class="wrap"><div class="section-head"><small>Retail & wholesale</small><h2>How would you like to shop?</h2></div>
 <div class="order-grid"><div class="order-card"><h3>Retail orders</h3><p>Choose individual products and contact us to confirm size, color, availability and delivery.</p><a class="btn gold" href="#shop">Browse products</a></div>
@@ -71,7 +74,18 @@ footer{background:#111;color:#ddd;padding:32px 22px;text-align:center}footer b{c
 </main>
 <footer><b>CHALAYI</b><p>Traditional Name. Modern Fashion.</p><small>© 2026 Chalayi. All rights reserved.</small></footer>
 <script>
-document.getElementById('search').addEventListener('input',function(){const q=this.value.toLowerCase();document.querySelectorAll('.product').forEach(p=>p.style.display=p.dataset.name.toLowerCase().includes(q)?'':'none')});
-function orderProduct(name){const type=document.getElementById('type').value;const msg=type==='wholesale'?'Hello Chalayi, I want wholesale rates for '+name+'.':'Hello Chalayi, I want to order '+name+'.';window.open('https://wa.me/923487799689?text='+encodeURIComponent(msg),'_blank')}
+var WHATSAPP_NUMBER='923487799689';
+var liveProducts=null;
+var grid=document.getElementById('products');
+var searchEl=document.getElementById('search'),categoryEl=document.getElementById('category'),typeEl=document.getElementById('type');
+function money(v){return v===null||v===undefined||v===''?null:'Rs '+Number(v).toLocaleString('en-PK',{maximumFractionDigits:2})}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function applyFilters(){var q=searchEl.value.toLowerCase(),c=categoryEl.value,shown=0;grid.querySelectorAll('.product').forEach(function(p){var ok=p.dataset.name.toLowerCase().includes(q)&&(!c||p.dataset.category===c);p.style.display=ok?'':'none';if(ok)shown++});var empty=grid.querySelector('.empty');if(!shown&&!empty){empty=el('p','empty','No products found in this selection.');grid.appendChild(empty)}else if(shown&&empty){empty.remove()}}
+function renderLive(){var wholesale=typeEl.value==='wholesale';grid.innerHTML='';liveProducts.forEach(function(p){var card=el('article','product');card.dataset.name=p.name+' '+(p.description||'');card.dataset.category=p.category||'';var photo=el('div','photo');if(p.image_url){var img=document.createElement('img');img.src=p.image_url;img.alt=p.name;img.loading='lazy';photo.appendChild(img)}else{photo.textContent='Product photo'}card.appendChild(photo);card.appendChild(el('h3','',p.name));var price=wholesale?money(p.wholesale_price):money(p.retail_price);card.appendChild(el('div','price',price?(wholesale?'Wholesale: ':'')+price:(wholesale?'Wholesale price on request':'Price on request')));if(p.description)card.appendChild(el('p','muted',p.description.length>160?p.description.slice(0,157)+'…':p.description));var inStock=p.stock>0;card.appendChild(el('div','stock'+(inStock?'':' out'),inStock?(p.stock<=5?'Only '+p.stock+' left':'In stock'):'Out of stock'));var btn=el('button','',!inStock&&!wholesale?'Out of stock':'Order / Enquire');btn.type='button';if(!inStock&&!wholesale)btn.disabled=true;btn.addEventListener('click',function(){orderProduct(p.name,price)});card.appendChild(btn);grid.appendChild(card)});applyFilters()}
+function orderProduct(name,price){var type=typeEl.value;var msg=type==='wholesale'?'Hello Chalayi, I want wholesale rates for '+name+'.':'Hello Chalayi, I want to order '+name+(price?' ('+price+')':'')+'.';window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank')}
+searchEl.addEventListener('input',applyFilters);categoryEl.addEventListener('change',applyFilters);
+typeEl.addEventListener('change',function(){if(liveProducts)renderLive()});
+document.querySelectorAll('.category[data-category]').forEach(function(c){function go(){categoryEl.value=c.dataset.category;applyFilters();document.getElementById('shop').scrollIntoView()}c.addEventListener('click',go);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+fetch('/api/config').then(function(r){if(!r.ok)throw new Error('config');return r.json()}).then(function(cfg){return fetch(cfg.supabaseUrl+'/rest/v1/products?select=id,name,description,category,retail_price,wholesale_price,stock,image_url&is_active=eq.true&order=created_at.desc',{headers:{apikey:cfg.supabaseKey}})}).then(function(r){if(!r.ok)throw new Error('products');return r.json()}).then(function(rows){if(!Array.isArray(rows)||!rows.length)return;liveProducts=rows;var note=document.getElementById('shop-note');if(note)note.remove();renderLive()}).catch(function(e){console.warn('Showing sample products:',e.message)});
 </script>
 </body></html>

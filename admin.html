@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | CHALAYI</title>
+<style>
+:root{--black:#111;--gold:#c49a45;--gold-light:#e3c27d;--cream:#faf8f3;--muted:#777;--danger:#a33}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--black);background:var(--cream)}
+header{background:#111;color:#fff;border-bottom:1px solid #b58a37}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-size:26px;letter-spacing:3px;color:var(--gold-light);font-weight:bold;text-decoration:none}
+.brand small{font-family:Arial,sans-serif;font-size:11px;letter-spacing:3px;color:#ddd;margin-left:10px;font-weight:normal}
+.nav-right{display:flex;gap:14px;align-items:center;font-size:14px}.nav-right a{color:#fff;text-decoration:none}.nav-right a:hover{color:var(--gold-light)}
+#who{color:#bbb;font-size:13px}
+main{max-width:1180px;margin:auto;padding:36px 22px}
+h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:34px;margin:0 0 6px}h2{font-size:26px;margin:0 0 18px}
+.eyebrow{color:#a47a2b;letter-spacing:3px;text-transform:uppercase;font-size:12px}
+.card{background:#fff;border:1px solid #eadfc9;padding:26px}
+.login{max-width:420px;margin:40px auto}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;background:#fff;font-size:14px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:-1px}
+textarea{min-height:110px;resize:vertical}
+.btn{display:inline-block;padding:12px 20px;border:1px solid var(--gold);font-weight:bold;letter-spacing:.5px;cursor:pointer;font-size:14px;text-decoration:none}
+.btn.gold{background:var(--gold);color:#111}.btn.gold:hover{background:#b58a37}
+.btn.dark{background:#111;color:#fff;border-color:#111}.btn.dark:hover{background:#9b742e;border-color:#9b742e}
+.btn.outline{background:#fff;color:#111}.btn.danger{background:#fff;color:var(--danger);border-color:var(--danger)}
+.btn.small{padding:7px 12px;font-size:12px}
+.btn:disabled{opacity:.6;cursor:wait}
+.linkbtn{background:none;border:0;color:#9b742e;cursor:pointer;padding:0;font-size:13px;text-decoration:underline}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.layout{display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start}
+.msg{padding:11px 14px;margin:14px 0 0;font-size:14px;border-left:3px solid var(--gold);background:var(--cream)}
+.msg.error{border-color:var(--danger);color:var(--danger);background:#fbeeee}.msg.ok{border-color:#3a7d44;color:#2d6236;background:#eef7ef}
+.preview{margin-top:10px;height:160px;background:linear-gradient(135deg,#eee8dc,#f8f6f1);display:grid;place-items:center;color:#9b7b42;font:16px Georgia,serif;overflow:hidden}
+.preview img{width:100%;height:100%;object-fit:cover}
+.check{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:14px}.check input{width:auto}
+.form-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.toolbar input{max-width:260px}
+.list{display:flex;flex-direction:column;gap:12px}
+.item{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;border:1px solid #eee;padding:12px;background:#fff}
+.item.hidden-item{opacity:.6}
+.thumb{width:84px;height:84px;background:linear-gradient(135deg,#eee8dc,#f8f6f1);overflow:hidden;display:grid;place-items:center;color:#9b7b42;font-size:11px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.item h3{margin:0 0 4px;font-size:16px}.meta{font-size:13px;color:var(--muted);line-height:1.6}
+.meta b{color:#9b742e}.tag{display:inline-block;font-size:11px;padding:2px 7px;border:1px solid #eadfc9;margin-right:6px;text-transform:uppercase;letter-spacing:.5px}
+.tag.out{border-color:var(--danger);color:var(--danger)}
+.item-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.stockctl{display:flex;gap:4px;align-items:center}.stockctl input{width:70px;padding:7px}.stockctl button{padding:7px 10px}
+.empty{text-align:center;color:var(--muted);padding:30px;border:1px dashed #eadfc9;background:#fff}
+.hide{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr}.item{grid-template-columns:64px 1fr}.thumb{width:64px;height:64px}.item-actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="/">CHALAYI<small>ADMIN</small></a>
+<div class="nav-right"><span id="who"></span><a href="/" target="_blank" rel="noopener">View website</a><button id="logout" class="btn small outline hide" type="button">Log out</button></div></div></header>
+<main>
+<div id="loading" class="card login"><p class="meta">Loading…</p></div>
+
+<!-- Login -->
+<section id="login-view" class="card login hide">
+<div class="eyebrow">Admin panel</div><h1>Sign in</h1>
+<form id="login-form">
+<label for="login-email">Email</label><input id="login-email" type="email" autocomplete="username" required>
+<label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required>
+<div class="form-actions"><button class="btn gold" type="submit">SIGN IN</button><button class="linkbtn" id="forgot" type="button">Forgot password?</button></div>
+</form>
+<div id="login-msg" class="msg hide" role="alert"></div>
+</section>
+
+<!-- Set new password (after reset email) -->
+<section id="reset-view" class="card login hide">
+<div class="eyebrow">Admin panel</div><h1>New password</h1>
+<form id="reset-form">
+<label for="new-password">New password (at least 8 characters)</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required>
+<div class="form-actions"><button class="btn gold" type="submit">SAVE PASSWORD</button></div>
+</form>
+<div id="reset-msg" class="msg hide" role="alert"></div>
+</section>
+
+<!-- Dashboard -->
+<section id="admin-view" class="hide">
+<div class="eyebrow">Admin panel</div><h1>Products</h1>
+<p class="meta">Products you add here appear automatically in the shop on the CHALAYI website.</p>
+<div id="admin-msg" class="msg hide" role="status"></div>
+<div class="layout" style="margin-top:20px">
+<div class="card">
+<h2 id="form-title">Add a product</h2>
+<form id="product-form" novalidate>
+<label for="p-name">Product name *</label><input id="p-name" maxlength="200" required>
+<label for="p-category">Category *</label><select id="p-category"><option>Women</option><option>Men</option><option>Kids</option></select>
+<label for="p-description">Description</label><textarea id="p-description" maxlength="5000" placeholder="Fabric, sizes, colours…"></textarea>
+<div class="row">
+<div><label for="p-retail">Retail price (Rs)</label><input id="p-retail" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div><label for="p-wholesale">Wholesale price (Rs)</label><input id="p-wholesale" type="number" min="0" step="0.01" inputmode="decimal"></div>
+</div>
+<label for="p-stock">Stock quantity *</label><input id="p-stock" type="number" min="0" step="1" value="0" required>
+<label for="p-image">Product image (JPG, PNG, WebP or GIF, up to 5 MB)</label><input id="p-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+<div class="preview" id="p-preview">No image</div>
+<button class="linkbtn hide" id="p-remove-image" type="button" style="margin-top:8px">Remove image</button>
+<label class="check"><input id="p-active" type="checkbox" checked> Show on website</label>
+<div class="form-actions"><button class="btn gold" id="p-save" type="submit">ADD PRODUCT</button><button class="btn outline hide" id="p-cancel" type="button">Cancel edit</button></div>
+<div id="form-msg" class="msg hide" role="alert"></div>
+</form>
+</div>
+<div>
+<div class="toolbar"><h2 style="margin:0">All products <span id="count" class="meta"></span></h2><input id="filter" placeholder="Search products…" aria-label="Search products"></div>
+<div id="list" class="list"></div>
+</div>
+</div>
+</section>
+</main>
+<footer>CHALAYI admin · Changes are protected by Supabase security rules.</footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm';
+
+const BUCKET = 'products';
+const MAX_IMAGE = 5 * 1024 * 1024;
+const IMAGE_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
+const $ = (id) => document.getElementById(id);
+const views = ['loading', 'login-view', 'reset-view', 'admin-view'];
+let sb, products = [], editing = null, removeImage = false, previewUrl = null;
+
+function show(view) { views.forEach(v => $(v).classList.toggle('hide', v !== view)); $('logout').classList.toggle('hide', view !== 'admin-view'); }
+function msg(id, text, kind = '') { const m = $(id); m.textContent = text; m.className = 'msg' + (kind ? ' ' + kind : '') + (text ? '' : ' hide'); }
+function money(v) { return v === null || v === undefined ? '—' : 'Rs ' + Number(v).toLocaleString('en-PK', { maximumFractionDigits: 2 }); }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function friendly(err) {
+  const t = (err && (err.message || err.error_description || err.error)) || String(err);
+  if (/row-level security|permission denied|not authorized|unauthorized/i.test(t)) return 'Your account is not allowed to make this change.';
+  if (/Invalid login credentials/i.test(t)) return 'Incorrect email or password.';
+  if (/Email not confirmed/i.test(t)) return 'This email address has not been confirmed yet.';
+  return t;
+}
+
+async function init() {
+  let cfg;
+  try {
+    const r = await fetch('/api/config', { cache: 'no-store' });
+    cfg = await r.json();
+    if (!r.ok) throw new Error(cfg.error || 'Configuration error');
+  } catch (e) {
+    show('login-view'); msg('login-msg', 'The website is not connected to Supabase yet: ' + e.message, 'error');
+    $('login-form').querySelector('button[type=submit]').disabled = true; return;
+  }
+  sb = createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+
+  sb.auth.onAuthStateChange((event, session) => {
+    if (event === 'PASSWORD_RECOVERY') { show('reset-view'); return; }
+    if (event === 'SIGNED_OUT') { $('who').textContent = ''; show('login-view'); }
+  });
+  const { data: { session } } = await sb.auth.getSession();
+  if (location.hash.includes('type=recovery')) { show('reset-view'); return; }
+  if (session) await enterAdmin(session); else show('login-view');
+}
+
+async function enterAdmin(session) {
+  const { data: isAdmin, error } = await sb.rpc('am_i_admin');
+  if (error) {
+    show('login-view');
+    msg('login-msg', /am_i_admin|function|schema cache/i.test(error.message)
+      ? 'The Supabase database setup has not been run yet. Run the CHALAYI setup SQL in the Supabase SQL Editor, then sign in again.'
+      : friendly(error), 'error');
+    await sb.auth.signOut({ scope: 'local' }); return;
+  }
+  if (!isAdmin) {
+    await sb.auth.signOut({ scope: 'local' });
+    show('login-view'); msg('login-msg', 'This account does not have admin access.', 'error'); return;
+  }
+  $('who').textContent = session.user.email;
+  show('admin-view');
+  await loadProducts();
+}
+
+$('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault(); msg('login-msg', '');
+  const btn = e.submitter || e.target.querySelector('button[type=submit]'); btn.disabled = true;
+  const { data, error } = await sb.auth.signInWithPassword({ email: $('login-email').value.trim(), password: $('login-password').value });
+  btn.disabled = false;
+  if (error) { msg('login-msg', friendly(error), 'error'); return; }
+  $('login-password').value = '';
+  await enterAdmin(data.session);
+});
+
+$('forgot').addEventListener('click', async () => {
+  const email = $('login-email').value.trim();
+  if (!email) { msg('login-msg', 'Enter your email address first, then click "Forgot password?".', 'error'); return; }
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/admin' });
+  msg('login-msg', error ? friendly(error) : 'If this email has an account, a password reset link has been sent.', error ? 'error' : 'ok');
+});
+
+$('reset-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const { data, error } = await sb.auth.updateUser({ password: $('new-password').value });
+  if (error) { msg('reset-msg', friendly(error), 'error'); return; }
+  history.replaceState(null, '', '/admin');
+  $('new-password').value = '';
+  await enterAdmin((await sb.auth.getSession()).data.session || { user: data.user });
+});
+
+$('logout').addEventListener('click', async () => { await sb.auth.signOut(); resetForm(); });
+
+async function loadProducts() {
+  const { data, error } = await sb.from('products').select('*').order('created_at', { ascending: false });
+  if (error) { msg('admin-msg', 'Could not load products: ' + friendly(error), 'error'); return; }
+  products = data; renderList();
+}
+
+function renderList() {
+  const q = $('filter').value.toLowerCase();
+  const list = $('list'); list.innerHTML = '';
+  const rows = products.filter(p => (p.name + ' ' + p.description + ' ' + p.category).toLowerCase().includes(q));
+  $('count').textContent = '(' + products.length + ')';
+  if (!rows.length) { list.appendChild(el('div', 'empty', products.length ? 'No products match your search.' : 'No products yet. Add your first product using the form.')); return; }
+  for (const p of rows) {
+    const item = el('div', 'item' + (p.is_active ? '' : ' hidden-item'));
+    const thumb = el('div', 'thumb');
+    if (p.image_url) { const img = document.createElement('img'); img.src = p.image_url; img.alt = ''; img.loading = 'lazy'; thumb.appendChild(img); } else thumb.textContent = 'No image';
+    const info = el('div');
+    info.appendChild(el('h3', '', p.name));
+    const meta = el('div', 'meta');
+    const tags = el('div');
+    tags.appendChild(el('span', 'tag', p.category));
+    tags.appendChild(el('span', 'tag' + (p.stock > 0 ? '' : ' out'), p.stock > 0 ? p.stock + ' in stock' : 'Out of stock'));
+    if (!p.is_active) tags.appendChild(el('span', 'tag', 'Hidden'));
+    meta.appendChild(tags);
+    const prices = el('div'); prices.append('Retail: '); prices.appendChild(el('b', '', money(p.retail_price))); prices.append(' · Wholesale: '); prices.appendChild(el('b', '', money(p.wholesale_price)));
+    meta.appendChild(prices); info.appendChild(meta);
+
+    const actions = el('div', 'item-actions');
+    const stockctl = el('div', 'stockctl');
+    const minus = el('button', 'btn small outline', '−'); minus.type = 'button'; minus.setAttribute('aria-label', 'Decrease stock');
+    const qty = document.createElement('input'); qty.type = 'number'; qty.min = '0'; qty.step = '1'; qty.value = p.stock; qty.setAttribute('aria-label', 'Stock for ' + p.name);
+    const plus = el('button', 'btn small outline', '+'); plus.type = 'button'; plus.setAttribute('aria-label', 'Increase stock');
+    const setBtn = el('button', 'btn small dark', 'Save'); setBtn.type = 'button';
+    minus.onclick = () => { qty.value = Math.max(0, (parseInt(qty.value, 10) || 0) - 1); };
+    plus.onclick = () => { qty.value = (parseInt(qty.value, 10) || 0) + 1; };
+    setBtn.onclick = () => updateStock(p, qty.value, setBtn);
+    stockctl.append(minus, qty, plus, setBtn);
+    const editBtn = el('button', 'btn small outline', 'Edit'); editBtn.type = 'button'; editBtn.onclick = () => startEdit(p);
+    const delBtn = el('button', 'btn small danger', 'Delete'); delBtn.type = 'button'; delBtn.onclick = () => deleteProduct(p, delBtn);
+    actions.append(stockctl, editBtn, delBtn);
+    item.append(thumb, info, actions);
+    list.appendChild(item);
+  }
+}
+$('filter').addEventListener('input', renderList);
+
+async function updateStock(p, value, btn) {
+  const stock = parseInt(value, 10);
+  if (!Number.isInteger(stock) || stock < 0) { msg('admin-msg', 'Stock must be a whole number of 0 or more.', 'error'); return; }
+  btn.disabled = true;
+  const { error } = await sb.from('products').update({ stock }).eq('id', p.id);
+  btn.disabled = false;
+  if (error) { msg('admin-msg', 'Could not update stock: ' + friendly(error), 'error'); return; }
+  msg('admin-msg', 'Stock for "' + p.name + '" set to ' + stock + '.', 'ok');
+  await loadProducts();
+}
+
+async function deleteProduct(p, btn) {
+  if (!confirm('Delete "' + p.name + '"? This cannot be undone.')) return;
+  btn.disabled = true;
+  const { error } = await sb.from('products').delete().eq('id', p.id);
+  if (error) { btn.disabled = false; msg('admin-msg', 'Could not delete: ' + friendly(error), 'error'); return; }
+  if (p.image_path) await sb.storage.from(BUCKET).remove([p.image_path]);
+  if (editing && editing.id === p.id) resetForm();
+  msg('admin-msg', '"' + p.name + '" was deleted.', 'ok');
+  await loadProducts();
+}
+
+function setPreview(src) {
+  const box = $('p-preview'); box.innerHTML = '';
+  if (src) { const img = document.createElement('img'); img.src = src; img.alt = 'Image preview'; box.appendChild(img); } else box.textContent = 'No image';
+  $('p-remove-image').classList.toggle('hide', !src);
+}
+
+$('p-image').addEventListener('change', () => {
+  const f = $('p-image').files[0];
+  if (previewUrl) URL.revokeObjectURL(previewUrl), previewUrl = null;
+  if (!f) { setPreview(editing && !removeImage ? editing.image_url : null); return; }
+  if (!IMAGE_TYPES[f.type]) { msg('form-msg', 'Please choose a JPG, PNG, WebP or GIF image.', 'error'); $('p-image').value = ''; return; }
+  if (f.size > MAX_IMAGE) { msg('form-msg', 'The image is larger than 5 MB. Please choose a smaller file.', 'error'); $('p-image').value = ''; return; }
+  msg('form-msg', '');
+  previewUrl = URL.createObjectURL(f); setPreview(previewUrl);
+});
+$('p-remove-image').addEventListener('click', () => { $('p-image').value = ''; removeImage = true; setPreview(null); });
+
+function startEdit(p) {
+  editing = p; removeImage = false;
+  $('form-title').textContent = 'Edit product';
+  $('p-name').value = p.name; $('p-category').value = p.category; $('p-description').value = p.description || '';
+  $('p-retail').value = p.retail_price ?? ''; $('p-wholesale').value = p.wholesale_price ?? '';
+  $('p-stock').value = p.stock; $('p-active').checked = p.is_active; $('p-image').value = '';
+  setPreview(p.image_url);
+  $('p-save').textContent = 'SAVE CHANGES'; $('p-cancel').classList.remove('hide');
+  msg('form-msg', ''); $('p-name').focus();
+  $('product-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetForm() {
+  editing = null; removeImage = false;
+  $('product-form').reset(); $('p-stock').value = 0; $('p-active').checked = true;
+  setPreview(null);
+  $('form-title').textContent = 'Add a product'; $('p-save').textContent = 'ADD PRODUCT'; $('p-cancel').classList.add('hide');
+}
+$('p-cancel').addEventListener('click', () => { resetForm(); msg('form-msg', ''); });
+
+function readPrice(id, label) {
+  const raw = $(id).value.trim();
+  if (raw === '') return { value: null };
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < 0) return { error: label + ' must be 0 or more.' };
+  return { value: Math.round(n * 100) / 100 };
+}
+
+$('product-form').addEventListener('submit', async (e) => {
+  e.preventDefault(); msg('form-msg', '');
+  const name = $('p-name').value.trim();
+  if (!name) { msg('form-msg', 'Please enter a product name.', 'error'); return; }
+  const retail = readPrice('p-retail', 'Retail price'); if (retail.error) { msg('form-msg', retail.error, 'error'); return; }
+  const wholesale = readPrice('p-wholesale', 'Wholesale price'); if (wholesale.error) { msg('form-msg', wholesale.error, 'error'); return; }
+  const stock = Number($('p-stock').value);
+  if (!Number.isInteger(stock) || stock < 0) { msg('form-msg', 'Stock must be a whole number of 0 or more.', 'error'); return; }
+
+  const row = {
+    name, category: $('p-category').value, description: $('p-description').value.trim(),
+    retail_price: retail.value, wholesale_price: wholesale.value, stock, is_active: $('p-active').checked,
+  };
+  const btn = $('p-save'); btn.disabled = true;
+  const file = $('p-image').files[0];
+  let uploadedPath = null;
+  try {
+    if (file) {
+      msg('form-msg', 'Uploading image…');
+      uploadedPath = crypto.randomUUID() + '.' + IMAGE_TYPES[file.type];
+      const { error: upErr } = await sb.storage.from(BUCKET).upload(uploadedPath, file, { contentType: file.type, cacheControl: '31536000', upsert: false });
+      if (upErr) { uploadedPath = null; throw new Error('Image upload failed: ' + friendly(upErr)); }
+      row.image_path = uploadedPath;
+      row.image_url = sb.storage.from(BUCKET).getPublicUrl(uploadedPath).data.publicUrl;
+    } else if (editing && removeImage) {
+      row.image_path = null; row.image_url = null;
+    }
+    msg('form-msg', 'Saving…');
+    const oldPath = editing ? editing.image_path : null;
+    const { error } = editing
+      ? await sb.from('products').update(row).eq('id', editing.id)
+      : await sb.from('products').insert(row);
+    if (error) throw new Error(friendly(error));
+    if (oldPath && (uploadedPath || removeImage)) await sb.storage.from(BUCKET).remove([oldPath]);
+    const wasEditing = !!editing;
+    resetForm();
+    msg('form-msg', wasEditing ? 'Product updated.' : 'Product added. It is now on the website.', 'ok');
+    await loadProducts();
+  } catch (err) {
+    if (uploadedPath) await sb.storage.from(BUCKET).remove([uploadedPath]);
+    msg('form-msg', err.message, 'error');
+  } finally { btn.disabled = false; }
+});
+
+init();
+</script>
+</body>
+</html>
